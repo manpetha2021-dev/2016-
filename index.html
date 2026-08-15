@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2016 අ.පො.ස. (සා.පෙළ) ඉතිහාසය I - Interactive Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon library (Lucide icons via CSS) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="header-title-container">
+            <h1><i class="fa-solid fa-monument logo-icon"></i> ඉතිහාසය පියස</h1>
+            <p>2016 අ.පො.ස. (සාමාන්‍ය පෙළ) ඉතිහාසය පළමු පත්‍රය (Paper I)</p>
+        </div>
+        <div class="header-controls">
+            <button class="btn btn-secondary btn-icon" id="theme-toggle" title="පසුබිම් වර්ණය වෙනස් කරන්න">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="btn btn-primary" id="teacher-view-btn">
+                <i class="fa-solid fa-chalkboard-user"></i> ගුරු උපකරණ පුවරුව
+            </button>
+            <button class="btn btn-secondary" id="student-view-btn" style="display: none;">
+                <i class="fa-solid fa-graduation-cap"></i> ශිෂ්‍ය අංශය
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- STUDENT DASHBOARD / WELCOME PAGE -->
+        <div id="student-dashboard" class="dashboard-card">
+            <div class="welcome-section">
+                <h2>ආයුබෝවන්!</h2>
+                <p>2016 සාමාන්‍ය පෙළ ඉතිහාසය බහුවරණ ප්‍රශ්න 40 සඳහා සාර්ථකව මුහුණ දී ඔබේ දැනුම මැන බැලීමට පහත තොරතුරු ඇතුළත් කර ආරම්භ කරන්න.</p>
+                
+                <div class="input-group">
+                    <label for="student-name">ශිෂ්‍යයාගේ නම:</label>
+                    <input type="text" id="student-name" class="input-control" placeholder="ඔබේ නම මෙතැන ලියන්න..." required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="student-index">විභාග අංකය (Index No):</label>
+                    <input type="text" id="student-index" class="input-control" placeholder="ඔබේ විභාග අංකය..." required>
+                </div>
+
+                <div class="mode-selector">
+                    <div class="mode-card" id="mode-practice">
+                        <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem; display: block;"></i>
+                        <h3>අභ්‍යාස මට්ටම</h3>
+                        <p>(Practice Mode)</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">කාල සීමාවක් නොමැත. සෑම ප්‍රශ්නයකටම පසු නිවැරදි පිළිතුර ක්ෂණිකව බලා ගත හැක.</p>
+                    </div>
+                    <div class="mode-card" id="mode-exam">
+                        <i class="fa-solid fa-stopwatch" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem; display: block;"></i>
+                        <h3>විභාග මට්ටම</h3>
+                        <p>(Exam Mode)</p>
+                        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.8;">විනාඩි 60ක කාල සීමාවක් ලැබෙන අතර නිවැරදි පිළිතුරු දැකගත හැක්කේ විභාගය අවසානයේදීය.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previews Attempts History -->
+            <div class="history-container" id="history-section" style="display: none;">
+                <h3 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-clock-rotate-left"></i> ඔබේ පෙර උත්සාහයන් (Attempt History)
+                </h3>
+                <div class="history-list" id="history-list">
+                    <!-- History items loaded dynamically -->
+                </div>
+                <div style="text-align: right; margin-top: 1rem;">
+                    <button class="btn btn-secondary" id="clear-history-btn">ඉතිහාසය මකන්න</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ CONTAINER -->
+        <div id="quiz-container" class="quiz-container">
+            <div class="quiz-header">
+                <div>
+                    <span id="quiz-student-info" style="font-weight: 500;">ශිෂ්‍යයා: - | අංකය: -</span>
+                    <div id="quiz-mode-badge" class="history-badge" style="display: inline-block; margin-left: 0.5rem;">අභ්‍යාස ක්‍රමය</div>
+                </div>
+                <div class="quiz-timer" id="quiz-timer-box" style="display: none;">
+                    <i class="fa-regular fa-clock"></i> <span id="timer-display">60:00</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quiz-progress-bar"></div>
+            </div>
+
+            <!-- Dynamic Question Card -->
+            <div id="question-area">
+                <!-- Loaded dynamically by script.js -->
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn btn-secondary" id="prev-btn" disabled>
+                    <i class="fa-solid fa-arrow-left"></i> පෙර ප්‍රශ්නය
+                </button>
+                <span id="question-counter" style="font-weight: 500; font-size: 1rem;">ප්‍රශ්න 1 / 40</span>
+                <button class="btn btn-primary" id="next-btn">
+                    ඊළඟ ප්‍රශ්නය <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-primary" id="submit-quiz-btn" style="display: none; background-color: var(--success);">
+                    සියල්ල අවසන් කරන්න <i class="fa-solid fa-check-double"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULTS CONTAINER -->
+        <div id="results-container" class="results-container dashboard-card">
+            <h2>ප්‍රතිඵල විශ්ලේෂණය</h2>
+            <p id="result-meta" style="color: var(--text-secondary); margin-bottom: 1rem;"></p>
+            
+            <div class="circular-score">
+                <span class="score-num" id="score-percentage">0%</span>
+                <span class="score-total" id="score-fraction">0 / 40</span>
+            </div>
+
+            <h3 id="result-verdict" style="margin-bottom: 2rem;">විශිෂ්ටයි!</h3>
+
+            <div class="result-stat-grid">
+                <div class="stat-card success-text">
+                    <h4>නිවැරදි පිළිතුරු</h4>
+                    <p id="stat-correct">0</p>
+                </div>
+                <div class="stat-card error-text">
+                    <h4>වැරදි පිළිතුරු</h4>
+                    <p id="stat-incorrect">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>නොකළ ප්‍රශ්න</h4>
+                    <p id="stat-unanswered">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>ගත වූ කාලය</h4>
+                    <p id="stat-time">00:00</p>
+                </div>
+            </div>
+
+            <div class="actions-panel">
+                <button class="btn btn-primary" id="btn-show-review">
+                    <i class="fa-solid fa-magnifying-glass"></i> පිළිතුරු පත්‍රය පරීක්ෂා කරන්න
+                </button>
+                <button class="btn btn-secondary" id="btn-share-results">
+                    <i class="fa-solid fa-share-nodes"></i> ගුරුවරයාට යවන්න (Copy Share Text)
+                </button>
+                <button class="btn btn-secondary" id="btn-download-json">
+                    <i class="fa-solid fa-file-export"></i> වාර්තා ගොනුව බාගන්න (JSON)
+                </button>
+                <button class="btn btn-secondary" id="btn-restart">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> නැවත උත්සාහ කරන්න
+                </button>
+            </div>
+            
+            <!-- Question review section -->
+            <div id="review-section" style="display: none; margin-top: 3rem; text-align: left; border-top: 1px solid var(--border-color); padding-top: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-clipboard-list"></i> පිළිතුරු පත්‍රය පිරික්සීම</h3>
+                <div id="review-cards-container">
+                    <!-- Cards will be rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TEACHER DASHBOARD CONTAINER -->
+        <div id="teacher-container" class="teacher-container dashboard-card">
+            <h2 style="color: var(--accent); margin-bottom: 1rem;"><i class="fa-solid fa-chalkboard-user"></i> ගුරු උපකරණ පුවරුව (Teacher Dashboard)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">සිසුන් විසින් ලබා දෙන ලද JSON වාර්තා ගොනු මෙහි ඇතුළත් (Import) කිරීමෙන්, ඔවුන්ගේ ප්‍රගතිය, ලබා ගත් ලකුණු සහ කාලය සංසන්දනාත්මක වගුවකින් නිරීක්ෂණය කළ හැකිය.</p>
+
+            <div class="teacher-grid">
+                <div class="data-import-box" id="drop-zone">
+                    <i class="fa-solid fa-file-arrow-up" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem; display: block;"></i>
+                    <p style="font-weight: 500;">සිසුන්ගේ වාර්තා ගොනු (JSON files) මෙතැනට Drag & Drop කරන්න</p>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin: 0.5rem 0 1rem;">නැතහොත් ගොනු තෝරන්න</p>
+                    <input type="file" id="file-input" class="file-input" multiple accept=".json">
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">ගොනු තෝරන්න</button>
+                </div>
+
+                <div id="teacher-analytics" style="display: none; margin-top: 1rem;">
+                    <h3 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;">විශ්ලේෂණයන් (Statistics)</h3>
+                    <div class="result-stat-grid">
+                        <div class="stat-card">
+                            <h4>මුළු සිසුන් ගණන</h4>
+                            <p id="t-total-students">0</p>
+                        </div>
+                        <div class="stat-card success-text">
+                            <h4>සාමාන්‍ය ලකුණ</h4>
+                            <p id="t-avg-score">0%</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>ඉහළම ලකුණ</h4>
+                            <p id="t-max-score">0/40</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>සාමාර්ථ ප්‍රතිශතය (>= 50%)</h4>
+                            <p id="t-pass-rate">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container" id="teacher-table-container" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="margin: 0;">සිසුන්ගේ ලකුණු ලේඛනය</h3>
+                        <button class="btn btn-secondary" id="btn-export-csv"><i class="fa-solid fa-file-csv"></i> Excel (CSV) ලෙස බාගන්න</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>නම</th>
+                                <th>විභාග අංකය</th>
+                                <th>ක්‍රමය</th>
+                                <th>දිනය</th>
+                                <th>නිවැරදි</th>
+                                <th>වැරදි</th>
+                                <th>ලකුණ (40න්)</th>
+                                <th>ප්‍රතිශතය</th>
+                                <th>ගතවූ කාලය</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-table-body">
+                            <!-- Student rows populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SHARE DIALOG MODAL -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">ප්‍රතිඵල කොපි කරන්න</h3>
+            <div class="modal-body">
+                <p style="margin-bottom: 1rem;">පහත සඳහන් ප්‍රතිඵල සාරාංශය කොපි කර WhatsApp හෝ වෙනත් ක්‍රමයකින් ඔබේ ගුරුවරයා වෙත යවන්න.</p>
+                <textarea class="share-text-area" id="share-text-val" readonly></textarea>
+                <button class="btn btn-primary" id="btn-copy-text"><i class="fa-solid fa-copy"></i> Copy Text</button>
+                <button class="btn btn-secondary" id="btn-close-modal" style="margin-left: 0.5rem;">වසන්න</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ඉතිහාසය පියස | අ.පො.ස. (සා.පෙළ) ඉතිහාසය I | නිර්මාණය: Antigravity</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
